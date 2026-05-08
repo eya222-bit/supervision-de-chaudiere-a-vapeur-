@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Supervision</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background-color: #f5f5f5;
+    }
+
+    .bande-grise {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background-color: #f2f2f2;
+      padding: 10px 20px;
+    }
+
+    .logo {
+      height: 60px;
+    }
+
+    .centre {
+      text-align: center;
+      flex-grow: 1;
+    }
+
+    .centre h1 {
+      margin: 0;
+      font-size: 22px;
+    }
+
+    .centre p {
+      margin: 2px 0;
+      font-size: 14px;
+      color: gray;
+    }
+
+    .droite {
+      white-space: nowrap;
+      font-weight: bold;
+      font-size: 16px;
+      margin-left: 20px;
+    }
+
+    .contenu {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin: 20px;
+    }
+
+    .parametres {
+      width: 200px;
+      padding: 10px;
+      font-size: 16px;
+    }
+
+    .video-container {
+      margin: 0 20px;
+    }
+
+    video {
+      width: 640px;
+      height: auto;
+      border-radius: 8px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.3);
+    }
+
+    .parametres p {
+      background: #fff;
+      padding: 10px;
+      margin-bottom: 10px;
+      border-radius: 5px;
+      box-shadow: 0 0 5px rgba(0,0,0,0.1);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Bande grise -->
+  <div class="bande-grise">
+    <img src="m.png" alt="Logo SOTULUB" class="logo">
+    <div class="centre">
+      <h1>🖥️ Supervision en Temps Réel 🖥️</h1>
+      <p>chaudière à vapeur — <strong>05/05/2025 15:07:11</strong></p>
+    </div>
+    <div class="droite">
+      Opératrice : Eya Rmedi
+    </div>
+  </div>
+
+  <!-- Vidéo + paramètres -->
+  <div class="contenu">
+    <!-- Paramètres à gauche -->
+    <div class="parametres">
+      <p>Température : 110 °C</p>
+      <p>Pression : 12 bar</p>
+      <p>Débit Fuel : 20 L/h</p>
+    </div>
+
+    <!-- Vidéo -->
+    <div class="video-container">
+      <video controls autoplay muted loop>
+        <source src="assemblage.mp4" type="video/mp4">
+        Votre navigateur ne supporte pas la lecture vidéo.
+      </video>
+    </div>
+
+    <!-- Paramètres à droite -->
+    <div class="parametres">
+      <p>Débit Vapeur : 150 kg/h</p>
+      <p>Salinité : 3.2 µS/cm</p>
+      <p>Rendement : 88 %</p>
+    </div>
+  </div>
+
+</body>
+</html>

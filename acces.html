@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Accueil Supervision</title>
+    <style>
+        body {
+            background-color: #d6d9db;
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 30px 50px;
+            background-color: #f5f5f5;
+        }
+
+        .header img {
+            height: 100px;
+        }
+
+        .main-content {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: calc(100vh - 140px); /* header + bottom padding */
+            padding: 20px;
+        }
+
+        .section {
+            width: 30%;
+            padding: 29px;
+            text-align: justify;
+            font-size: 20px;
+            line-height: 1.6;
+        }
+
+        .center-button {
+            text-align: center;
+            width: 20%;
+        }
+
+        .access-button {
+            display: inline-block;
+            background-color: #007bff;
+            color: white;
+            padding: 20px 30px;
+            font-size: 20px;
+            text-decoration: none;
+            border-radius: 10px;
+            box-shadow: 2px 2px 5px #333;
+        }
+
+        .access-button:hover {
+            background-color: #0056b3;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <img src="m.png" alt="Logo Société">
+        <img src="fs.png" alt="Logo Faculté">
+    </div>
+
+    <div class="main-content">
+        <!-- Paragraphe gauche -->
+        <div class="section">
+            Ce projet est le résultat d’une coopération entre le milieu industriel présenté par la société Tunisienne de Lubrifiants et la faculté des sciences tunis.<br><br>
+            Le projet consiste à  superviser les paramètres de fonctionnement de la chaudière à vapeur en temps réel pour la prévention du risque et assurer son bon fonctionnement.<br><br>
+            Cette Interface a été réalisée par le serveur local XAMPP.
+        </div>
+
+        <!-- Bouton au centre -->
+        <div class="center-button">
+            <a href="login.html" class="access-button">Demande d'accès</a>
+        </div>
+
+        <!-- Paragraphe droite -->
+        <div class="section">
+            <strong>Projet PFE</strong><br><br> Conception d'un système de contrôle-gestion d'une chaudière à vapeur.<br><br>
+            Réalisé par <strong>Eya Rmedi</strong> <br><br>
+            Encadré par <strong>M. Elyes Feki</strong> & <strong>M. Lotfi Najjar</strong>
+        </div>
+    </div>
+
+</body>
+</html>
+

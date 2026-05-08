@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Supervision Chaudière</title>
+  <style>
+    body {
+      font-family: Arial;
+      background-color: #f1f1f1;
+      padding: 30px;
+      text-align: center;
+    }
+    .param-container {
+      display: flex;
+      justify-content: center;
+      gap: 60px;
+      margin-bottom: 40px;
+    }
+    .card {
+      background: white;
+      border-radius: 10px;
+      padding: 20px;
+      box-shadow: 0 0 10px #ccc;
+      min-width: 200px;
+    }
+    .card h3 {
+      margin-bottom: 10px;
+    }
+    button {
+      padding: 10px 20px;
+      font-size: 16px;
+      background: #2c7;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .etat {
+      margin: 15px 0;
+      font-size: 18px;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>🛠️ Supervision Chaudière — Opératrice : Eya Rmedi</h2>
+
+  <div class="param-container">
+    <div class="card">
+      <h3>Déb</h3>
+      <div id="val_debit">--</div>
+    </div>
+    <div class="card">
+      <h3>Niveau d’eau</h3>
+      <div id="val_niveau">--</div>
+    </div>
+    <div class="card">
+      <h3>Pompe</h3>
+      <div class="etat" id="etatPompe">État : inconnu</div>
+      <button id="btnPompe">Changer l’état de la pompe</button>
+    </div>
+  </div>
+
+  <script>
+    let etatActuel = 0;
+
+    function updatePompe() {
+      fetch("get_etat.php")
+        .then(res => res.json())
+        .then(data => {
+          etatActuel = data.etat;
+          document.getElementById("etatPompe").innerText = "État : " + (etatActuel ? "En marche" : "À l'arrêt");
+        });
+    }
+
+    document.getElementById("btnPompe").onclick = () => {
+      const newEtat = etatActuel ? 0 : 1;
+      fetch("set_etat.php?etat=" + newEtat)
+        .then(() => updatePompe());
+    };
+
+    function updateParametres() {
+      fetch("get_derniere_valeurs.php") // ce fichier renvoie débit + niveau
+        .then(res => res.json())
+        .then(data => {
+          document.getElementById("val_debit").innerText = data.debit + " bar";
+          document.getElementById("val_niveau").innerText = data.niveau + " %";
+        });
+    }
+
+    setInterval(() => {
+      updateParametres();
+      updatePompe();
+    }, 3000);
+
+    updateParametres();
+    updatePompe();
+  </script>
+
+</body>
+</html>
